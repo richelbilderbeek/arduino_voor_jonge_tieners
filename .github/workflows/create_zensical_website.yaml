@@ -1,5 +1,7 @@
-# Builds the Zensical website and publishes it to the gh-pages branch.
-# GitHub Pages serves the website from the gh-pages branch.
+# Adapted from https://zensical.org/docs/publish-your-site/#with-github-actions
+#
+# Builds the website on every push to main and every pull request.
+# Only a push to main (or a manual run) deploys it to GitHub Pages.
 name: Create Zensical website
 
 on:
@@ -10,10 +12,12 @@ on:
   pull_request:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
-  create_zensical_website:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -25,10 +29,18 @@ jobs:
       - name: Remove all pagebreaks
         run: ./scripts/remove_all_pagebreaks.sh
       - run: zensical build --clean --strict
-      - name: Publish to gh-pages branch
-        if: github.event_name != 'pull_request'
-        uses: peaceiris/actions-gh-pages@v4
+      - uses: actions/upload-pages-artifact@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./site
-          force_orphan: true
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4
