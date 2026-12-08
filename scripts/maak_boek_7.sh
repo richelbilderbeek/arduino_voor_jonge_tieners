@@ -13,8 +13,8 @@ if [ ! -d $build_folder ]; then
   exit 1
 fi
 
-cp ../hoofdstukken/Voorwoord/*.* $build_folder; mv $build_folder/README.md $build_folder/README_00.md
-cp ../hoofdstukken/NeoPixel1/*.* $build_folder; mv $build_folder/README.md $build_folder/README_01.md
+cp ../docs/hoofdstukken/Voorwoord/*.* $build_folder; mv $build_folder/README.md $build_folder/README_00.md
+cp ../docs/hoofdstukken/NeoPixel1/*.* $build_folder; mv $build_folder/README.md $build_folder/README_01.md
 
 cd $build_folder
 
@@ -27,9 +27,9 @@ cat README_01.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> READM
 # Do not cut code blocks
 pandoc README.md -o boek.pdf --toc --toc-depth=1 --highlight-style=tango -V geometry:margin=0.5in
 
-cp boek.pdf ../../boeken/boek_7_zonder_voorpagina.pdf
+cp boek.pdf ../../docs/boeken/boek_7_zonder_voorpagina.pdf
 
-cd ../../boeken
+cd ../../docs/boeken
 pdfunite voorpagina_7.pdf boek_7_zonder_voorpagina.pdf boek_7.pdf
 
 # Make booklet

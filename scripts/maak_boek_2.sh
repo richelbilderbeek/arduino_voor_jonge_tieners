@@ -13,11 +13,11 @@ if [ ! -d $build_folder ]; then
   exit 1
 fi
 
-cp ../hoofdstukken/Voorwoord/*.* $build_folder        ; mv $build_folder/README.md $build_folder/README_00.md
-cp ../hoofdstukken/05_blink_4/*.* $build_folder       ; mv $build_folder/README.md $build_folder/README_01.md
-cp ../hoofdstukken/06_oplaadknop/*.* $build_folder    ; mv $build_folder/README.md $build_folder/README_02.md
-cp ../hoofdstukken/07_potmeter_en_joystick/*.* $build_folder; mv $build_folder/README.md $build_folder/README_03.md
-cp ../hoofdstukken/08_ldr/*.* $build_folder     ; mv $build_folder/README.md $build_folder/README_04.md
+cp ../docs/hoofdstukken/Voorwoord/*.* $build_folder        ; mv $build_folder/README.md $build_folder/README_00.md
+cp ../docs/hoofdstukken/05_blink_4/*.* $build_folder       ; mv $build_folder/README.md $build_folder/README_01.md
+cp ../docs/hoofdstukken/06_oplaadknop/*.* $build_folder    ; mv $build_folder/README.md $build_folder/README_02.md
+cp ../docs/hoofdstukken/07_potmeter_en_joystick/*.* $build_folder; mv $build_folder/README.md $build_folder/README_03.md
+cp ../docs/hoofdstukken/08_ldr/*.* $build_folder     ; mv $build_folder/README.md $build_folder/README_04.md
 
 cd $build_folder
 
@@ -29,9 +29,9 @@ cat README_03.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> READM
 # Thinner margin
 pandoc README.md -o boek.pdf --toc --toc-depth=1 --highlight-style=tango -V geometry:margin=0.5in
 
-cp boek.pdf ../../boeken/boek_2_zonder_voorpagina.pdf
+cp boek.pdf ../../docs/boeken/boek_2_zonder_voorpagina.pdf
 
-cd ../../boeken
+cd ../../docs/boeken
 pdfunite voorpagina_2.pdf boek_2_zonder_voorpagina.pdf boek_2.pdf
 
 # Make booklet

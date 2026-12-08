@@ -1,0 +1,127 @@
+# Configuration of the Zensical website
+# See https://zensical.org/docs/setup/basics/
+[project]
+site_name = "Arduino voor jonge tieners"
+site_url = "https://richelbilderbeek.github.io/arduino_voor_jonge_tieners/"
+repo_url = "https://github.com/richelbilderbeek/arduino_voor_jonge_tieners"
+edit_uri = "blob/master/docs/"
+
+nav = [
+  { "Welkom" = "index.md" },
+  { "Hoofdstukken" = [
+      { "Overzicht" = "hoofdstukken/README.md" },
+      "hoofdstukken/01_blink/README.md",
+      "hoofdstukken/02_blink_blink_blink/README.md",
+      "hoofdstukken/03_knop_if_else/README.md",
+      "hoofdstukken/04_knop_flip/README.md",
+      "hoofdstukken/05_blink_4/README.md",
+      "hoofdstukken/06_oplaadknop/README.md",
+      "hoofdstukken/07_potmeter_en_joystick/README.md",
+      "hoofdstukken/08_ldr/README.md",
+      "hoofdstukken/09_rgb/README.md",
+      "hoofdstukken/10_potmeter_rgb/README.md",
+      "hoofdstukken/11_fsr_rgb/README.md",
+      "hoofdstukken/12_ldr_rgb/README.md",
+      "hoofdstukken/13_servo_serial/README.md",
+      "hoofdstukken/14_servo_potmeter/README.md",
+      "hoofdstukken/15_servo_fsr/README.md",
+      "hoofdstukken/16_servos/README.md",
+      "hoofdstukken/17_simpele_melodie/README.md",
+      "hoofdstukken/18_7_pin_piano/README.md",
+      "hoofdstukken/19_1_pin_7_parallelle_weerstanden_piano/README.md",
+      "hoofdstukken/20_1_pin_7_weerstanden_in_serie_piano/README.md",
+      "hoofdstukken/21_theremin_potmeters/README.md",
+      "hoofdstukken/22_theremin_ldr/README.md",
+      "hoofdstukken/23_theremin_infrarood/README.md",
+      "hoofdstukken/24_theremin_joystick/README.md",
+      "hoofdstukken/ArduinoISP/README.md",
+      "hoofdstukken/Arduino_en_processing/README.md",
+      "hoofdstukken/BareBoneArduino/README.md",
+      "hoofdstukken/BlinkSnelheid/README.md",
+      "hoofdstukken/CapacitieveSensor1/README.md",
+      "hoofdstukken/CapacitieveSensor2/README.md",
+      "hoofdstukken/CapacitieveSensor3/README.md",
+      "hoofdstukken/FSR/README.md",
+      "hoofdstukken/LCD1/README.md",
+      "hoofdstukken/LCD2/README.md",
+      "hoofdstukken/LCD3/README.md",
+      "hoofdstukken/LDR/README.md",
+      "hoofdstukken/Laser/README.md",
+      "hoofdstukken/NeoPixel1/README.md",
+      "hoofdstukken/Potmeter/README.md",
+      "hoofdstukken/RFID1/README.md",
+      "hoofdstukken/RFID2/README.md",
+      "hoofdstukken/Regenboog/README.md",
+      "hoofdstukken/SerialMonitor1/README.md",
+      "hoofdstukken/Spanningdeler/README.md",
+      "hoofdstukken/StroomdeeltjeSpelen1/README.md",
+      "hoofdstukken/Volume_installeren/README.md",
+      "hoofdstukken/Voorwoord/README.md",
+      "hoofdstukken/ZevenSegmentDisplay/README.md",
+      "hoofdstukken/breadboard/README.md",
+      "hoofdstukken/chatroom/README.md",
+      "hoofdstukken/dc_motor_met_relais/README.md",
+      "hoofdstukken/dc_motor_met_transistor/README.md",
+      "hoofdstukken/for_loop/README.md",
+      "hoofdstukken/leskaarten/README.md",
+      "hoofdstukken/obstakel_ontwijkend_object/README.md",
+      "hoofdstukken/tone/README.md"
+  ]},
+  { "Boeken" = "boeken/README.md" },
+  { "Veelgestelde vragen" = "faq.md" }
+]
+
+[project.theme]
+language = "nl"
+
+features = [
+  "toc.integrate",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.path",
+  "navigation.footer",
+  "navigation.expand",
+  "search.share",
+  "search.suggest",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.action.edit",
+  "content.action.view"
+]
+
+[project.theme.font]
+text = "Lato"
+code = "JetBrains Mono"
+
+[project.theme.palette]
+primary = "blue"
+
+[project.markdown_extensions.toc]
+toc_depth = 2
+permalink = true
+permalink_title = "Anchor link to this section for reference"
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.snippets]
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }
+]
+[project.markdown_extensions.pymdownx.keys]
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = "zensical.extensions.emoji.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true

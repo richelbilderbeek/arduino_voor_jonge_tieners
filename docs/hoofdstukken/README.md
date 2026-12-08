@@ -16,7 +16,7 @@ De losse hoofdstukken van de boeken.
  * [Les 5: Blink 4](05_blink_4/README.md) 
  * [Les 6: Oplaadknop](06_oplaadknop/README.md)
  * [Les 7: Potmeter en joystick](07_potmeter_en_joystick/README.md)
- * [Les 8: LDR kiest LED](08_ldr_kiest/README.md)
+ * Les 8: LDR kiest LED
 
 ## 3. RGB LEDs
 
@@ -80,7 +80,7 @@ De losse hoofdstukken van de boeken.
  * Les 37: Schuifregister 1: een schuif register
  * Les 38: Schuifregister 2: twee schuif registers
  * [Les 39: NeoPixels 1: blink op een LEDje](NeoPixel1/README.md)
- * [Les 40: NeoPixels 2: ?regenboog op alle LEDjes](NeoPixel2/README.md)
+ * Les 40: NeoPixels 2: ?regenboog op alle LEDjes
 
 ### Actuator, hoger vermogen
 

@@ -39,7 +39,7 @@ jobs:
           ./maak_boek_neopixel
 
       - name: Zip booklets
-        run: zip boeken.zip boeken/*.pdf
+        run: zip boeken.zip docs/boeken/*.pdf
 
       - name: Upload PDF to the workflow tab
         uses: actions/upload-artifact@v2

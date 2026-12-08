@@ -13,15 +13,15 @@ if [ ! -d $build_folder ]; then
   exit 1
 fi
 
-cp ../hoofdstukken/voorpagina/*.* $build_folder
+cp ../docs/hoofdstukken/voorpagina/*.* $build_folder
 cd $build_folder
 
-pandoc voorpagina_1.md -o ../../boeken/voorpagina_1.pdf
-pandoc voorpagina_2.md -o ../../boeken/voorpagina_2.pdf
-pandoc voorpagina_3.md -o ../../boeken/voorpagina_3.pdf
-pandoc voorpagina_4.md -o ../../boeken/voorpagina_4.pdf
-pandoc voorpagina_5.md -o ../../boeken/voorpagina_5.pdf
-pandoc voorpagina_6.md -o ../../boeken/voorpagina_6.pdf
-pandoc voorpagina_7.md -o ../../boeken/voorpagina_7.pdf
+pandoc voorpagina_1.md -o ../../docs/boeken/voorpagina_1.pdf
+pandoc voorpagina_2.md -o ../../docs/boeken/voorpagina_2.pdf
+pandoc voorpagina_3.md -o ../../docs/boeken/voorpagina_3.pdf
+pandoc voorpagina_4.md -o ../../docs/boeken/voorpagina_4.pdf
+pandoc voorpagina_5.md -o ../../docs/boeken/voorpagina_5.pdf
+pandoc voorpagina_6.md -o ../../docs/boeken/voorpagina_6.pdf
+pandoc voorpagina_7.md -o ../../docs/boeken/voorpagina_7.pdf
 
 
