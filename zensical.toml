@@ -4,7 +4,7 @@
 site_name = "Arduino voor jonge tieners"
 site_url = "https://richelbilderbeek.github.io/arduino_voor_jonge_tieners/"
 repo_url = "https://github.com/richelbilderbeek/arduino_voor_jonge_tieners"
-edit_uri = "blob/master/docs/"
+edit_uri = "blob/main/docs/"
 
 nav = [
   { "Welkom" = "index.md" },
