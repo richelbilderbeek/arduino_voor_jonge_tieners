@@ -33,7 +33,7 @@ cd ../../docs/boeken
 pdfunite voorpagina_7.pdf boek_7_zonder_voorpagina.pdf boek_7.pdf
 
 # Make booklet
-bookletimposer -a boek_7.pdf -o boekje_7.pdf
+../../scripts/create_booklet.sh boek_7.pdf boekje_7.pdf
 
 # Cleanup
 rm boek_7_zonder_voorpagina.pdf

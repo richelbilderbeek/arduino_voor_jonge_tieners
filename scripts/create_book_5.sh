@@ -13,11 +13,11 @@ if [ ! -d $build_folder ]; then
   exit 1
 fi
 
-cp ../docs/hoofdstukken/Voorwoord/*.* $build_folder           ; mv $build_folder/README.md $build_folder/README_00.md
-cp ../docs/hoofdstukken/01_blink/*.* $build_folder            ; mv $build_folder/README.md $build_folder/README_01.md
-cp ../docs/hoofdstukken/02_blink_blink_blink/*.* $build_folder; mv $build_folder/README.md $build_folder/README_02.md
-cp ../docs/hoofdstukken/03_knop_if_else/*.* $build_folder     ; mv $build_folder/README.md $build_folder/README_03.md
-cp ../docs/hoofdstukken/04_knop_flip/*.* $build_folder        ; mv $build_folder/README.md $build_folder/README_04.md
+cp ../docs/hoofdstukken/Voorwoord/*.* $build_folder                              ; mv $build_folder/README.md $build_folder/README_00.md
+cp ../docs/hoofdstukken/17_simpele_melodie/*.* $build_folder                     ; mv $build_folder/README.md $build_folder/README_01.md
+cp ../docs/hoofdstukken/18_7_pin_piano/*.* $build_folder                         ; mv $build_folder/README.md $build_folder/README_02.md
+cp ../docs/hoofdstukken/19_1_pin_7_parallelle_weerstanden_piano/*.* $build_folder; mv $build_folder/README.md $build_folder/README_03.md
+cp ../docs/hoofdstukken/20_1_pin_7_weerstanden_in_serie_piano/*.* $build_folder  ; mv $build_folder/README.md $build_folder/README_04.md
 
 cd $build_folder
 
@@ -33,14 +33,13 @@ cat README_04.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> READM
 # Do not cut code blocks
 pandoc README.md -o boek.pdf --toc --toc-depth=1 --highlight-style=tango -V geometry:margin=0.5in
 
-cp boek.pdf ../../docs/boeken/boek_1_zonder_voorpagina.pdf
+cp boek.pdf ../../docs/boeken/boek_5_zonder_voorpagina.pdf
 
 cd ../../docs/boeken
-pdfunite voorpagina_1.pdf boek_1_zonder_voorpagina.pdf boek_1.pdf
+pdfunite voorpagina_5.pdf boek_5_zonder_voorpagina.pdf boek_5.pdf
 
 # Make booklet
-bookletimposer -a boek_1.pdf -o boekje_1.pdf
+../../scripts/create_booklet.sh boek_5.pdf boekje_5.pdf
 
 # Cleanup
-rm boek_1_zonder_voorpagina.pdf
-
+rm boek_5_zonder_voorpagina.pdf
