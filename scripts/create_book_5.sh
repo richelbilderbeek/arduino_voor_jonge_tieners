@@ -19,13 +19,15 @@ cp ../docs/hoofdstukken/18_7_pin_piano/*.* $build_folder                        
 cp ../docs/hoofdstukken/19_1_pin_7_parallelle_weerstanden_piano/*.* $build_folder; mv $build_folder/README.md $build_folder/README_03.md
 cp ../docs/hoofdstukken/20_1_pin_7_weerstanden_in_serie_piano/*.* $build_folder  ; mv $build_folder/README.md $build_folder/README_04.md
 
-cd $build_folder
+cd $build_folder || exit
 
-cat README_00.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_01.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_02.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_03.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_04.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
+{
+  cat README_00.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_01.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_02.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_03.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_04.md; echo " "; echo "\pagebreak"; echo " "
+} >> README.md
 
 # Table of Content
 # Code has highlights following the tango color scheme
@@ -35,7 +37,7 @@ pandoc README.md -o boek.pdf --toc --toc-depth=1 --highlight-style=tango -V geom
 
 cp boek.pdf ../../docs/boeken/boek_5_zonder_voorpagina.pdf
 
-cd ../../docs/boeken
+cd ../../docs/boeken || exit
 pdfunite voorpagina_5.pdf boek_5_zonder_voorpagina.pdf boek_5.pdf
 
 # Make booklet

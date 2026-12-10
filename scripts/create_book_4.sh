@@ -19,20 +19,22 @@ cp ../docs/hoofdstukken/14_servo_potmeter/*.* $build_folder; mv $build_folder/RE
 cp ../docs/hoofdstukken/15_servo_fsr/*.* $build_folder;  mv $build_folder/README.md $build_folder/README_03.md
 cp ../docs/hoofdstukken/16_servos/*.* $build_folder;         mv $build_folder/README.md $build_folder/README_04.md
 
-cd $build_folder
+cd $build_folder || exit
 
-cat README_00.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_01.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_02.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_03.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_04.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
+{
+  cat README_00.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_01.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_02.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_03.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_04.md; echo " "; echo "\pagebreak"; echo " "
+} >> README.md
 
 # Thinner margin
 pandoc README.md -o boek.pdf --toc --toc-depth=1 --highlight-style=tango -V geometry:margin=0.5in
 
 cp boek.pdf ../../docs/boeken/boek_4_zonder_voorpagina.pdf
 
-cd ../../docs/boeken
+cd ../../docs/boeken || exit
 
 pdfunite voorpagina_4.pdf boek_4_zonder_voorpagina.pdf boek_4.pdf
 

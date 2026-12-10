@@ -1,4 +1,4 @@
-![Boek 10: Veel output](voorpagina_10.png)
+# Boek 10: Veel output
 
 `#`|Beschijving
 ---|-----------------------

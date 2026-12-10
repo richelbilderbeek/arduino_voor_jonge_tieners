@@ -14,7 +14,7 @@ if [ ! -d $build_folder ]; then
 fi
 
 cp ../docs/hoofdstukken/voorpagina/*.* $build_folder
-cd $build_folder
+cd $build_folder || exit
 
 pandoc voorpagina_1.md -o ../../docs/boeken/voorpagina_1.pdf
 pandoc voorpagina_2.md -o ../../docs/boeken/voorpagina_2.pdf

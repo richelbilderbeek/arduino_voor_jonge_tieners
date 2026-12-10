@@ -16,10 +16,12 @@ fi
 cp ../docs/hoofdstukken/Voorwoord/*.* $build_folder; mv $build_folder/README.md $build_folder/README_00.md
 cp ../docs/hoofdstukken/NeoPixel1/*.* $build_folder; mv $build_folder/README.md $build_folder/README_01.md
 
-cd $build_folder
+cd $build_folder || exit
 
-cat README_00.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_01.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
+{
+  cat README_00.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_01.md; echo " "; echo "\pagebreak"; echo " "
+} >> README.md
 
 # Table of Content
 # Code has highlights following the tango color scheme
@@ -29,7 +31,7 @@ pandoc README.md -o boek.pdf --toc --toc-depth=1 --highlight-style=tango -V geom
 
 cp boek.pdf ../../docs/boeken/boek_7_zonder_voorpagina.pdf
 
-cd ../../docs/boeken
+cd ../../docs/boeken || exit
 pdfunite voorpagina_7.pdf boek_7_zonder_voorpagina.pdf boek_7.pdf
 
 # Make booklet

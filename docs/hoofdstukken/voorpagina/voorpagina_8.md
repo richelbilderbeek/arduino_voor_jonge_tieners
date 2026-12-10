@@ -1,4 +1,4 @@
-![Boek 8: Leesbare output](voorpagina_8.png)
+# Boek 8: Leesbare output
 
 `#`|Beschijving
 ---|-----------------------

@@ -19,19 +19,21 @@ cp ../docs/hoofdstukken/06_oplaadknop/*.* $build_folder    ; mv $build_folder/RE
 cp ../docs/hoofdstukken/07_potmeter_en_joystick/*.* $build_folder; mv $build_folder/README.md $build_folder/README_03.md
 cp ../docs/hoofdstukken/08_ldr/*.* $build_folder     ; mv $build_folder/README.md $build_folder/README_04.md
 
-cd $build_folder
+cd $build_folder || exit
 
-cat README_00.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_01.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_02.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
-cat README_03.md >> README.md; echo " " >> README.md; echo "\pagebreak" >> README.md; echo " " >> README.md
+{
+  cat README_00.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_01.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_02.md; echo " "; echo "\pagebreak"; echo " "
+  cat README_03.md; echo " "; echo "\pagebreak"; echo " "
+} >> README.md
 
 # Thinner margin
 pandoc README.md -o boek.pdf --toc --toc-depth=1 --highlight-style=tango -V geometry:margin=0.5in
 
 cp boek.pdf ../../docs/boeken/boek_2_zonder_voorpagina.pdf
 
-cd ../../docs/boeken
+cd ../../docs/boeken || exit
 pdfunite voorpagina_2.pdf boek_2_zonder_voorpagina.pdf boek_2.pdf
 
 # Make booklet

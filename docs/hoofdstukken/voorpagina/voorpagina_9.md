@@ -1,4 +1,4 @@
-![Boek 9: Hi-tech](voorpagina_9.png)
+# Boek 9: Hi-tech
 
 `#`|Beschijving
 ---|-----------------------
