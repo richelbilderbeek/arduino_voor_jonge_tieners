@@ -9,7 +9,7 @@ In de map '[boeken](boeken/README.md)'.
 Jazeker:
 
  * [Appingedam, maandagavond](https://github.com/richelbilderbeek/damster_dojo)
- * [Groningen, vrijdagavond](https://github.com/richelbilderbeek/ArduinoCourse)
+ * [Groningen, vrijdagavond](https://github.com/djog/arduino_cursus)
 
 ## Wat is de licensie op de boeken?
 

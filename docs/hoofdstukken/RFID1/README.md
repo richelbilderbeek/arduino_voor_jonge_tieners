@@ -19,7 +19,7 @@ Gewoon dit schema nabouwen:
 Merk op: je moet een redelijk nieuwe versie van de Arduino IDE hebben! Anders krijg je 
 een foutmelding (`class [iets] not found`).
 
- * In je browser, ga naar [hier](https://github.com/richelbilderbeek/ArduinoCourse/raw/master/Libraries/RFID_1_1_3.zip). Download dit bestand
+ * In je browser, ga naar [hier](https://github.com/djog/arduino_cursus/raw/master/Libraries/RFID_1_1_3.zip). Download dit bestand
 
 ![Download het zip bestand](RFID1_download.png)
 
